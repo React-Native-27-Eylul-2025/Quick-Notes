@@ -1,24 +1,32 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Stack, useRouter } from "expo-router";
+import { TouchableOpacity } from "react-native";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const router = useRouter();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        headerTintColor: "#195c5dff",
+      }}
+    >
+      <Stack.Screen
+        name="index"
+        options={{
+          title: "Notlarım",
+          headerRight: ({ tintColor }) => {
+            return (
+              <TouchableOpacity onPress={() => router.push("/new")}>
+                <Ionicons name="add-circle-sharp" size={28} color={tintColor} />
+              </TouchableOpacity>
+            );
+          },
+          headerLargeTitleEnabled: true,
+        }}
+      />
+      <Stack.Screen name="new" options={{ title: "Yeni Not" }} />
+      <Stack.Screen name="[id]" options={{title: "Note Details"}} />
+    </Stack>
   );
 }
